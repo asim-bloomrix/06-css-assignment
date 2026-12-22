@@ -1,0 +1,232 @@
+/* ---------- Base / inheritance ----------
+   Inheritance demo: font-family, font-size, line-height and color are set
+   once on body. Paragraphs, list items, labels and the footer inherit them
+   without any extra rules. Links and form controls do NOT inherit by default,
+   so they are styled separately below (font: inherit for form fields). */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: #f4f6f9;
+  color: #333;
+  margin: 0;
+}
+
+/* ---------- Headings, paragraphs, lists ---------- */
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  color: #1e3a5f;
+  border-bottom: 2px solid #d5dde8;
+  padding-bottom: 0.3rem;
+}
+
+h3 {
+  color: #2f5d8a;
+}
+
+p {
+  color: #444;
+  margin: 0 0 1rem;
+}
+
+/* Adjacent sibling: only the paragraph directly after an h2 */
+h2 + p {
+  font-size: 1.1em;
+}
+
+/* General sibling: every paragraph after .intro in the same parent */
+.intro ~ p {
+  color: #555;
+}
+
+/* Specificity demo 1: .note (0,1,0) beats p (0,0,1), so the note is blue */
+.note {
+  color: #1d6fb8;
+  font-style: italic;
+}
+
+ul.interests {
+  list-style: square;
+  padding-left: 1.5rem;
+}
+
+/* ---------- Header (gradient + shadow) ---------- */
+#profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 28vh;
+  padding: 1.5rem 5vw;
+  background: linear-gradient(135deg, #1e3a5f, #3a7ca5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Specificity demo 2: the ID selector (1,0,1) beats .page-title (0,1,0)
+   even though .page-title comes later, so the heading stays white. */
+#profile-header h1 {
+  color: #fff;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.page-title {
+  color: gold; /* loses to the ID rule above */
+}
+
+.tagline {
+  color: #d9e6f2;
+  margin: 0.3rem 0 0;
+}
+.profile-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Navigation and link states (LVHA order) ---------- */
+nav {
+  background: #fff;
+  padding: 0.8rem 5vw;
+  border-bottom: 1px solid #d5dde8;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:link {
+  color: #1d6fb8;
+}
+
+a:visited {
+  color: #6b4aa0;
+}
+
+a:hover {
+  color: #e4572e;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #b02a0e;
+}
+
+nav a {
+  margin-right: 1.2rem;
+  font-weight: 600;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 90%;
+  max-width: 760px;
+  margin: 2rem auto;
+}
+
+/* Child selector: only sections that are direct children of main */
+main > section {
+  background: #fff;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #d5dde8;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Skills list ---------- */
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0;
+}
+
+/* Descendant selector: li elements inside .skills-list */
+.skills-list li {
+  background: #e8f0f8;
+  color: #1e3a5f;
+  padding: 0.4em 1em;
+  border: 1px solid #b7cbe0;
+  border-radius: 20px;
+}
+
+/* (0,2,0) beats .skills-list li (0,1,1), so the featured skill stands out */
+.skills-list .featured {
+  background: #1e3a5f;
+  color: #fff;
+  border-color: #1e3a5f;
+}
+
+/* ---------- Contact form ---------- */
+label {
+  display: block;
+  margin: 1rem 0 0.3rem;
+  font-weight: 600;
+}
+
+/* Attribute selectors target fields by type */
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #aab8c8;
+  border-radius: 6px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3a7ca5;
+  box-shadow: 0 0 0 3px rgba(58, 124, 165, 0.25);
+}
+
+button {
+  margin-top: 1.2rem;
+  padding: 0.6em 1.4em;
+  font: inherit;
+  color: #fff;
+  background: #1e3a5f;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+button:hover {
+  background: #2f5d8a;
+}
+
+button:active {
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+button.secondary {
+  background: #fff;
+  color: #1e3a5f;
+  border: 1px solid #1e3a5f;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #1e3a5f;
+}
+
+/* footer p keeps inheriting font settings from body, only color is overridden */
+footer p {
+  color: #d9e6f2;
+  margin: 0;
+}
